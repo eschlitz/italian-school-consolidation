@@ -1,0 +1,78 @@
+DATA SOURCES
+============
+
+The files below are included in data/raw/. Some have been renamed in English;
+their content is unchanged and keeps the original Italian column names.
+To update them, download the new files from the links and keep the same names.
+Do not re-save the CSV files with Excel: leading zeros may be lost.
+
+FILES
+
+1. SCUANAGRAFESTAT20161720170831.csv
+   SCUANAGRAFESTAT20262720260901.csv
+   Content:   registry of Italian state schools, 2016/17 and 2026/27
+   Source:    Ministry of Education and Merit (MIM), school open data portal
+   Dataset:   Informazioni anagrafiche scuole statali (licence: IODL 2.0)
+   Link:      https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/?area=Scuole&datasetId=DS0400SCUANAGRAFESTAT
+   Variables: CODICEISTITUTORIFERIMENTO, DENOMINAZIONEISTITUTORIFERIMENTO,
+              CODICESCUOLA, DENOMINAZIONESCUOLA, CAPSCUOLA, CODICECOMUNESCUOLA,
+              DESCRIZIONECARATTERISTICASCUOLA,
+              DESCRIZIONETIPOLOGIAGRADOISTRUZIONESCUOLA,
+              INDICAZIONESEDEDIRETTIVO, INDICAZIONESEDEOMNICOMPRENSIVO,
+              SEDESCOLASTICA
+   Optional:  the same file for other years, used only to cross-check the trend
+
+2. complexity_bands_202324.csv
+   complexity_bands_202425.csv
+   complexity_bands_202526.csv
+   complexity_bands_202627.csv
+   Content:   official complexity band of each institute (semicolon-separated)
+   Source:    MIM departmental decrees, Annex A (Allegato A). The annexes are
+              published as PDF: convert the table to CSV, keeping its columns.
+   2023/24:   Decree no. 61 of 19 June 2023
+              https://www.mim.gov.it/provvedimenti-dirigenti-scolastici
+   2024/25:   Decree no. 27 of 10 July 2024 (corrects the June 2024 version)
+              https://www.mim.gov.it/web/guest/-/decreto-dipartimentale-n-1621-del-25-giugno-2024
+   2025/26:   Decree no. 34 of 30 June 2025
+              https://www.mim.gov.it/web/guest/-/decreto-dipartimentale-n-34-del-30-giugno-2025
+   2026/27:   Decree no. 1378 of 26 June 2026
+              https://www.mim.gov.it/web/guest/-/decreto-dipartimentale-n-1378-del-26-giugno-2026
+   Variables: Codice Scuola, Denominazione (optional), Regione, Provincia,
+              Tipologia istituzione scolastica, one column starting with FASCIA
+
+3. Elenco-comuni-italiani.xlsx
+   Content:   list of Italian municipalities and their codes
+   Source:    Istat
+   Page:      https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/
+   File:      https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx
+   Variables: Codice Catastale del Comune, Codice Comune formato alfanumerico
+
+4. POSAS_2026_it_Comuni.csv
+   Content:   resident population by municipality and age, 1 January 2026
+   Source:    Istat, Demography in figures
+   Link:      https://demo.istat.it/app/?i=POS&l=en
+   Variables: Codice comune, Età (999 = all ages), Totale
+
+5. municipal_changes.csv
+   Content:   municipal code changes and mergers (semicolon-separated)
+   Source:    Istat, SITUAS portal, administrative and territorial changes of
+              municipalities since 1991. Export or save the table as CSV.
+   Link:      https://situas.istat.it/web/#/home/in-evidenza?id=129&dateFrom=1991-01-01
+   Variables: Codice Comune, Codice Comune associato, Codice catasto associato
+
+6. municipal_services_2026.xlsx
+   Content:   municipalities classified as mountain (Y/N)
+   Format:    file prepared by the author: one row per municipality
+   Reference: the official list in force since 22 July 2026 is annexed to the
+              Prime Ministerial Decree (DPCM) no. 121 of 11 May 2026, published
+              in Gazzetta Ufficiale no. 155 of 7 July 2026 (3,715 municipalities)
+              https://www.gazzettaufficiale.it/atto/serie_generale/caricaDettaglioAtto/originario?atto.dataPubblicazioneGazzetta=2026-07-07&atto.codiceRedazionale=26G00138
+   Variables: Codice comune, montano
+
+NOTES
+
+- Files 3 to 6 must use the same version of the Istat municipality codes.
+- Municipality code 024129 is Castegnero Nanto, created by a merger. Its code
+  and population are set by hand in R/01_import_data.R.
+- The long-term series in R/04_trends_and_bands.R was entered by hand from the
+  ministry portal.
